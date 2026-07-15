@@ -234,6 +234,8 @@ client@email.com</textarea></div>
   <p>Fill in your business details, add line items, set tax or discount if needed, and download. Your last invoice is remembered automatically, so repeat billing takes seconds.</p>
   <h2>Who it's for</h2>
   <p>Freelancers, contractors, small businesses, and side-hustlers who need a proper invoice without paying for accounting software or creating yet another account. Once the job is done, confirm payment with our free <a href="receipt.html">receipt maker</a>, or win the work first with the <a href="quote.html">quote generator</a>.</p>
+  <h2>Country-specific invoice formats</h2>
+  <p>Need a compliant format for your country? See the <a href="gst-invoice.html">GST invoice format for India</a> or the <a href="vat-invoice-uk.html">UK VAT invoice template</a> — each opens this generator preloaded with the right currency and tax rate.</p>
   <h2>Frequently asked questions</h2>
   <h3>Is this invoice generator really free?</h3>
   <p>Yes. QuickInvoice is completely free with no signup, no trial, no watermark, and no hidden limits. It runs entirely in your browser.</p>
@@ -321,6 +323,10 @@ $('logoInput').onchange=e=>{
 
 // init
 fields.forEach(f=>{if(state[f]!==undefined)$(f).value=state[f];});
+// presets from template landing pages, e.g. ?currency=₹&tax=18
+const qp=new URLSearchParams(location.search);
+if(qp.has('currency')&&[...$('currency').options].some(o=>o.value===qp.get('currency'))){$('currency').value=qp.get('currency');}
+if(qp.has('tax')&&!isNaN(+qp.get('tax'))){$('taxRate').value=+qp.get('tax');}
 if(!state.dateIssued){$('dateIssued').value=new Date().toISOString().slice(0,10);}
 if(!state.dateDue){const d=new Date();d.setDate(d.getDate()+14);$('dateDue').value=d.toISOString().slice(0,10);}
 if(state.logo){$('docLogo').src=state.logo;$('docLogo').hidden=false;}

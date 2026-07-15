@@ -50,3 +50,5 @@ Webmaster Tools — that's what actually gets the pages indexed quickly.
 - `index.html` — invoice generator (UI, invoice document, print CSS, JS)
 - `receipt.html` — receipt maker (same design system, cross-linked for SEO)
 - `quote.html` — quote/estimate generator with signature line (funnels to invoice tool)
+- `gst-invoice.html`, `vat-invoice-uk.html` — long-tail SEO landing pages that
+  deep-link into the generator with preset currency/tax (`index.html?currency=…&tax=…`)
