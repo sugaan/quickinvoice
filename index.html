@@ -7,6 +7,22 @@
 <meta name="description" content="Create and download professional PDF invoices in seconds. 100% free, no signup, no watermark. Works in your browser — your data never leaves your device.">
 <meta property="og:title" content="QuickInvoice — Free Invoice Generator">
 <meta property="og:description" content="Professional PDF invoices in seconds. Free, no signup, no watermark.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ksugaan.github.io/quickinvoice/">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ksugaan.github.io/quickinvoice/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%BE%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"QuickInvoice — Free Invoice Generator","url":"https://ksugaan.github.io/quickinvoice/","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Create and download professional PDF invoices in seconds. Free, no signup, no watermark, data never leaves your device.","featureList":"Live invoice preview, line items, tax and discount, logo upload, multi-currency, watermark-free PDF download, autosave"},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is this invoice generator really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. QuickInvoice is completely free with no signup, no trial, no watermark, and no hidden limits. It runs entirely in your browser."}},
+{"@type":"Question","name":"Do I need to create an account?","acceptedAnswer":{"@type":"Answer","text":"No. There is no account and no login. Open the page, fill in your invoice, and download the PDF."}},
+{"@type":"Question","name":"Is my invoice data private?","acceptedAnswer":{"@type":"Answer","text":"Yes. Nothing is uploaded to any server. Your invoice data is saved only in your own browser's local storage, so it never leaves your device."}},
+{"@type":"Question","name":"How do I download my invoice as a PDF?","acceptedAnswer":{"@type":"Answer","text":"Click Download PDF and choose 'Save as PDF' in your browser's print dialog. The saved invoice is clean and watermark-free."}},
+{"@type":"Question","name":"Can I add my logo, tax, and discounts?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can upload a logo, set a tax rate and discount percentage, choose from six currencies, and add payment terms or notes."}}
+]}]}
+</script>
 <style>
 :root{
   --ink:#1C2B3A; --ink-soft:#4A5A6A; --paper:#FAFAF7; --card:#FFFFFF;
@@ -96,8 +112,11 @@ fieldset{border:none;margin:0 0 18px;padding:0}
 
 /* ---- SEO / trust section ---- */
 .about{max-width:760px;margin:20px auto 60px;padding:0 28px;color:var(--ink-soft)}
+.about h1{color:var(--ink);font-size:20px;margin:26px 0 8px}
 .about h2{color:var(--ink);font-size:17px;margin:26px 0 8px}
+.about h3{color:var(--ink);font-size:15px;margin:18px 0 4px}
 .about p{max-width:65ch}
+.about a{color:var(--accent)}
 footer{border-top:1px solid var(--rule);padding:18px 28px;color:var(--ink-soft);font-size:13px;text-align:center}
 
 @media print{
@@ -209,12 +228,23 @@ client@email.com</textarea></div>
 </main>
 
 <section class="about">
-  <h2>Free invoice generator — no signup, no watermark</h2>
+  <h1>Free invoice generator — no signup, no watermark</h1>
   <p>QuickInvoice creates professional PDF invoices in your browser. Nothing is uploaded anywhere: your invoice data is stored only on your own device, so it's private by design. Click <strong>Download PDF</strong> and your browser's built-in print-to-PDF saves a clean, watermark-free invoice.</p>
   <h2>How it works</h2>
   <p>Fill in your business details, add line items, set tax or discount if needed, and download. Your last invoice is remembered automatically, so repeat billing takes seconds.</p>
   <h2>Who it's for</h2>
-  <p>Freelancers, contractors, small businesses, and side-hustlers who need a proper invoice without paying for accounting software or creating yet another account.</p>
+  <p>Freelancers, contractors, small businesses, and side-hustlers who need a proper invoice without paying for accounting software or creating yet another account. Once the job is done, confirm payment with our free <a href="receipt.html">receipt maker</a>, or win the work first with the <a href="quote.html">quote generator</a>.</p>
+  <h2>Frequently asked questions</h2>
+  <h3>Is this invoice generator really free?</h3>
+  <p>Yes. QuickInvoice is completely free with no signup, no trial, no watermark, and no hidden limits. It runs entirely in your browser.</p>
+  <h3>Do I need to create an account?</h3>
+  <p>No. There is no account and no login. Open the page, fill in your invoice, and download the PDF.</p>
+  <h3>Is my invoice data private?</h3>
+  <p>Yes. Nothing is uploaded to any server. Your invoice data is saved only in your own browser's local storage, so it never leaves your device.</p>
+  <h3>How do I download my invoice as a PDF?</h3>
+  <p>Click <strong>Download PDF</strong> and choose "Save as PDF" in your browser's print dialog. The saved invoice is clean and watermark-free.</p>
+  <h3>Can I add my logo, tax, and discounts?</h3>
+  <p>Yes. You can upload a logo, set a tax rate and discount percentage, choose from six currencies, and add payment terms or notes.</p>
 </section>
 
 <footer>© <span id="yr"></span> QuickInvoice · Free forever · Your data never leaves your browser</footer>
