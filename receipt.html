@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Receipt Maker — QuickInvoice (No Signup, No Watermark)</title>
+<meta name="description" content="Create and download professional PDF receipts in seconds. 100% free, no signup, no watermark. Works in your browser — your data never leaves your device.">
+<meta property="og:title" content="Free Receipt Maker — QuickInvoice">
+<meta property="og:description" content="Professional PDF receipts in seconds. Free, no signup, no watermark.">
+<style>
+:root{
+  --ink:#1C2B3A; --ink-soft:#4A5A6A; --paper:#FAFAF7; --card:#FFFFFF;
+  --rule:#D8D6CE; --accent:#2E7D5B; --accent-ink:#FFFFFF; --alert:#B3452E;
+  --shadow:0 2px 12px rgba(28,43,58,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --ink:#E8EAE6; --ink-soft:#9FAAB3; --paper:#161B21; --card:#1F262E;
+    --rule:#3A424B; --accent:#4CAF87; --accent-ink:#0F1418;
+    --shadow:0 2px 12px rgba(0,0,0,.35); }
+}
+:root[data-theme="light"]{ --ink:#1C2B3A; --ink-soft:#4A5A6A; --paper:#FAFAF7; --card:#FFFFFF;
+  --rule:#D8D6CE; --accent:#2E7D5B; --accent-ink:#FFFFFF; --alert:#B3452E;
+  --shadow:0 2px 12px rgba(28,43,58,.08); }
+:root[data-theme="dark"]{ --ink:#E8EAE6; --ink-soft:#9FAAB3; --paper:#161B21; --card:#1F262E;
+  --rule:#3A424B; --accent:#4CAF87; --accent-ink:#0F1418; --alert:#E07A5F;
+  --shadow:0 2px 12px rgba(0,0,0,.35); }
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+h1,h2,h3{margin:0;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);
+  border:1px solid var(--rule);border-radius:4px;padding:7px 10px;width:100%;}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+label{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--ink-soft);margin-bottom:4px;font-weight:600}
+
+header.site{display:flex;align-items:center;justify-content:space-between;
+  padding:14px 28px;border-bottom:1px solid var(--rule);background:var(--card);gap:16px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.brand span{color:var(--accent)}
+nav.tools{display:flex;gap:16px;font-size:13.5px}
+nav.tools a{color:var(--ink-soft);text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}
+nav.tools a[aria-current]{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+nav.tools a:hover{color:var(--ink)}
+
+.app{display:grid;grid-template-columns:minmax(320px,440px) 1fr;gap:28px;
+  max-width:1280px;margin:0 auto;padding:28px}
+@media (max-width:900px){.app{grid-template-columns:1fr}}
+
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:8px;
+  box-shadow:var(--shadow);padding:20px}
+.panel h2{font-size:13px;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--ink-soft);margin-bottom:14px}
+fieldset{border:none;margin:0 0 18px;padding:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.field{margin-bottom:12px}
+
+.item-row{display:grid;grid-template-columns:1fr 62px 84px 30px;gap:8px;margin-bottom:8px;align-items:center}
+.item-row button{background:none;border:none;color:var(--alert);font-size:18px;padding:2px;line-height:1}
+.add-item{background:none;border:1px dashed var(--rule);color:var(--accent);
+  border-radius:4px;padding:8px;width:100%;font-weight:600}
+
+.actions{display:flex;gap:10px;margin-top:16px}
+.btn-primary{background:var(--accent);color:var(--accent-ink);border:none;
+  border-radius:6px;padding:12px 18px;font-weight:700;flex:1}
+.btn-ghost{background:none;border:1px solid var(--rule);color:var(--ink);
+  border-radius:6px;padding:12px 14px}
+
+/* ---- Receipt document (always light — it's paper) ---- */
+.doc-wrap{min-width:0}
+.doc{background:#fff;color:#1C2B3A;border:1px solid var(--rule);border-radius:4px;
+  box-shadow:var(--shadow);padding:44px 48px;max-width:560px;margin:0 auto;
+  font-family:Charter,Georgia,"Times New Roman",serif;font-size:14.5px;position:relative}
+.doc-head{text-align:center;margin-bottom:28px;border-bottom:1px solid #E4E2DA;padding-bottom:20px}
+#docLogo{max-height:56px;max-width:180px;margin:0 auto 10px;display:block}
+.doc-biz{white-space:pre-line;color:#4A5A6A;font-size:13px;line-height:1.6}
+.doc-title{font-size:22px;letter-spacing:.22em;font-weight:400;color:#2E7D5B;margin-bottom:10px}
+.doc-meta{display:flex;justify-content:space-between;color:#4A5A6A;font-size:13.5px;margin-bottom:20px}
+.doc-meta strong{color:#1C2B3A}
+.doc table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.doc th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  color:#4A5A6A;border-bottom:2px solid #1C2B3A;padding:6px 4px}
+.doc th:nth-child(n+2),.doc td:nth-child(n+2){text-align:right;width:82px}
+.doc td{padding:8px 4px;border-bottom:1px solid #E4E2DA}
+.doc-totals{margin-top:12px}
+.doc-totals .trow{display:flex;justify-content:space-between;padding:4px}
+.doc-totals .grand{border-top:2px solid #1C2B3A;font-weight:700;font-size:17px;margin-top:4px;padding-top:8px;color:#2E7D5B}
+.paid-stamp{position:absolute;top:130px;right:34px;transform:rotate(-12deg);
+  border:3px solid #2E7D5B;color:#2E7D5B;font-family:inherit;font-weight:700;
+  font-size:22px;letter-spacing:.2em;padding:5px 16px;border-radius:6px;opacity:.75}
+.doc-notes{margin-top:26px;color:#4A5A6A;font-size:13px;white-space:pre-line;
+  border-top:1px solid #E4E2DA;padding-top:12px;text-align:center}
+
+.about{max-width:760px;margin:20px auto 60px;padding:0 28px;color:var(--ink-soft)}
+.about h2{color:var(--ink);font-size:17px;margin:26px 0 8px}
+.about p{max-width:65ch}
+.about a{color:var(--accent)}
+footer{border-top:1px solid var(--rule);padding:18px 28px;color:var(--ink-soft);font-size:13px;text-align:center}
+
+@media print{
+  body *{visibility:hidden}
+  .doc,.doc *{visibility:visible}
+  .doc{position:absolute;inset:0;margin:0;max-width:none;border:none;box-shadow:none;border-radius:0}
+  @page{margin:12mm}
+}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="brand">Quick<span>Invoice</span></div>
+  <nav class="tools" aria-label="Tools">
+    <a href="index.html">Invoice Generator</a>
+    <a href="receipt.html" aria-current="page">Receipt Maker</a>
+  </nav>
+</header>
+
+<main class="app">
+  <section class="panel" aria-label="Receipt editor">
+    <h2>Receipt details</h2>
+    <fieldset>
+      <div class="row">
+        <div><label for="rcptNo">Receipt #</label><input id="rcptNo" value="RCP-001"></div>
+        <div><label for="currency">Currency</label>
+          <select id="currency">
+            <option value="$">USD $</option><option value="€">EUR €</option>
+            <option value="£">GBP £</option><option value="₹">INR ₹</option>
+            <option value="C$">CAD C$</option><option value="A$">AUD A$</option>
+          </select></div>
+      </div>
+      <div class="row">
+        <div><label for="datePaid">Date paid</label><input id="datePaid" type="date"></div>
+        <div><label for="payMethod">Payment method</label>
+          <select id="payMethod">
+            <option>Cash</option><option>Card</option><option>Bank transfer</option>
+            <option>PayPal</option><option>Check</option><option>Other</option>
+          </select></div>
+      </div>
+      <div class="field"><label for="logoInput">Logo (optional)</label>
+        <input id="logoInput" type="file" accept="image/*"></div>
+    </fieldset>
+
+    <fieldset>
+      <div class="row">
+        <div><label for="fromField">Business</label>
+          <textarea id="fromField" rows="4">Your Business Name
+123 Main Street
+City, Country
+you@business.com</textarea></div>
+        <div><label for="toField">Received from</label>
+          <textarea id="toField" rows="4">Customer Name
+customer@email.com</textarea></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <label>Items</label>
+      <div id="items"></div>
+      <button class="add-item" id="addItem" type="button">+ Add item</button>
+    </fieldset>
+
+    <fieldset>
+      <div class="row">
+        <div><label for="taxRate">Tax rate %</label><input id="taxRate" type="number" value="0" min="0" step="0.1"></div>
+        <div><label for="amountPaid">Amount received</label><input id="amountPaid" type="number" min="0" step="0.01" placeholder="= total"></div>
+      </div>
+      <div class="field"><label for="notes">Note</label>
+        <textarea id="notes" rows="2">Thank you for your business!</textarea></div>
+    </fieldset>
+
+    <div class="actions">
+      <button class="btn-primary" id="downloadBtn" type="button">Download PDF</button>
+      <button class="btn-ghost" id="resetBtn" type="button">Reset</button>
+    </div>
+  </section>
+
+  <section class="doc-wrap" aria-label="Receipt preview">
+    <div class="doc" id="doc">
+      <div class="paid-stamp">PAID</div>
+      <div class="doc-head">
+        <img id="docLogo" alt="" hidden>
+        <div class="doc-title">RECEIPT</div>
+        <div class="doc-biz" id="dFrom"></div>
+      </div>
+      <div class="doc-meta">
+        <div>Receipt <strong id="dNo">RCP-001</strong><br>Date: <span id="dPaid">—</span></div>
+        <div style="text-align:right">Received from<br><strong id="dTo"></strong></div>
+      </div>
+      <table>
+        <thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead>
+        <tbody id="dItems"></tbody>
+      </table>
+      <div class="doc-totals">
+        <div class="trow"><span>Subtotal</span><span id="dSub">$0.00</span></div>
+        <div class="trow" id="dTaxRow" hidden><span>Tax</span><span id="dTax"></span></div>
+        <div class="trow grand"><span>Total Paid</span><span id="dTotal">$0.00</span></div>
+        <div class="trow"><span>Payment method</span><span id="dMethod">Cash</span></div>
+        <div class="trow" id="dChangeRow" hidden><span>Change due</span><span id="dChange"></span></div>
+      </div>
+      <div class="doc-notes" id="dNotes"></div>
+    </div>
+  </section>
+</main>
+
+<section class="about">
+  <h2>Free receipt maker — no signup, no watermark</h2>
+  <p>Create a professional PDF receipt in your browser. Nothing is uploaded anywhere: receipt data is stored only on your own device. Click <strong>Download PDF</strong> and your browser saves a clean, watermark-free receipt.</p>
+  <h2>How it works</h2>
+  <p>Enter your business details, list what was purchased, choose the payment method, and download. Your last receipt is remembered automatically for fast repeat use.</p>
+  <h2>Need to bill someone first?</h2>
+  <p>Use our free <a href="index.html">invoice generator</a> — same tool, same privacy, for money you're owed rather than money received.</p>
+</section>
+
+<footer>© <span id="yr"></span> QuickInvoice · Free forever · Your data never leaves your browser</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const state=JSON.parse(localStorage.getItem('qr')||'null')||{
+  items:[{desc:'Item or service',qty:1,rate:25}]
+};
+const fields=['rcptNo','currency','datePaid','payMethod','fromField','toField','taxRate','amountPaid','notes'];
+
+function money(n){return $('currency').value+n.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});}
+
+function renderItems(){
+  $('items').innerHTML='';
+  state.items.forEach((it,i)=>{
+    const row=document.createElement('div');row.className='item-row';
+    row.innerHTML=`<input value="${it.desc.replace(/"/g,'&quot;')}" placeholder="Item" data-i="${i}" data-k="desc" aria-label="Item description">
+      <input type="number" value="${it.qty}" min="0" data-i="${i}" data-k="qty" aria-label="Quantity">
+      <input type="number" value="${it.rate}" min="0" step="0.01" data-i="${i}" data-k="rate" aria-label="Price">
+      <button type="button" data-del="${i}" aria-label="Remove item">×</button>`;
+    $('items').appendChild(row);
+  });
+}
+
+function update(){
+  fields.forEach(f=>state[f]=$(f).value);
+  localStorage.setItem('qr',JSON.stringify(state));
+  $('dNo').textContent=state.rcptNo||'—';
+  $('dPaid').textContent=state.datePaid?new Date(state.datePaid+'T00:00').toLocaleDateString():'—';
+  $('dFrom').textContent=state.fromField;
+  $('dTo').textContent=(state.toField||'').split('\n')[0];
+  $('dMethod').textContent=state.payMethod;
+  $('dNotes').textContent=state.notes;
+  let sub=0;
+  $('dItems').innerHTML='';
+  state.items.forEach(it=>{
+    const amt=(+it.qty||0)*(+it.rate||0);sub+=amt;
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td></td><td>${+it.qty||0}</td><td>${money(+it.rate||0)}</td><td>${money(amt)}</td>`;
+    tr.firstChild.textContent=it.desc;
+    $('dItems').appendChild(tr);
+  });
+  const tax=sub*(+state.taxRate||0)/100;
+  const total=sub+tax;
+  $('dSub').textContent=money(sub);
+  $('dTaxRow').hidden=!tax; if(tax){$('dTax').textContent=money(tax)+` (${+state.taxRate}%)`;}
+  $('dTotal').textContent=money(total);
+  const paid=+state.amountPaid;
+  const change=paid&&paid>total?paid-total:0;
+  $('dChangeRow').hidden=!change; if(change){$('dChange').textContent=money(change);}
+}
+
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.i!==undefined){state.items[+t.dataset.i][t.dataset.k]=t.value;}
+  update();
+});
+document.addEventListener('click',e=>{
+  if(e.target.dataset.del!==undefined){
+    state.items.splice(+e.target.dataset.del,1);
+    if(!state.items.length)state.items.push({desc:'',qty:1,rate:0});
+    renderItems();update();
+  }
+});
+$('addItem').onclick=()=>{state.items.push({desc:'',qty:1,rate:0});renderItems();update();
+  const inputs=$('items').querySelectorAll('.item-row:last-child input');if(inputs[0])inputs[0].focus();};
+$('downloadBtn').onclick=()=>window.print();
+$('resetBtn').onclick=()=>{if(confirm('Clear this receipt?')){localStorage.removeItem('qr');location.reload();}};
+$('logoInput').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{state.logo=r.result;$('docLogo').src=r.result;$('docLogo').hidden=false;update();};
+  r.readAsDataURL(f);
+};
+
+// init
+fields.forEach(f=>{if(state[f]!==undefined)$(f).value=state[f];});
+if(!state.datePaid){$('datePaid').value=new Date().toISOString().slice(0,10);}
+if(state.logo){$('docLogo').src=state.logo;$('docLogo').hidden=false;}
+$('yr').textContent=new Date().getFullYear();
+renderItems();update();
+</script>
+</body>
+</html>
