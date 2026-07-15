@@ -33,3 +33,4 @@ custom domain, which you'll want for AdSense.)
 
 - `index.html` — invoice generator (UI, invoice document, print CSS, JS)
 - `receipt.html` — receipt maker (same design system, cross-linked for SEO)
+- `quote.html` — quote/estimate generator with signature line (funnels to invoice tool)
