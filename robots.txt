@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ksugaan.github.io/quickinvoice/sitemap.xml
+Sitemap: https://sugaan.github.io/quickinvoice/sitemap.xml

@@ -35,11 +35,11 @@ All pages ship canonical URLs, Open Graph tags, JSON-LD structured data
 (WebApplication + FAQPage for rich results), visible FAQ sections, proper h1s,
 `sitemap.xml`, `robots.txt`, and a 404 page.
 
-The base URL is assumed to be `https://ksugaan.github.io/quickinvoice`. If your
+The base URL is assumed to be `https://sugaan.github.io/quickinvoice`. If your
 GitHub username differs (or you add a custom domain), fix every reference with:
 
 ```bash
-grep -rl 'ksugaan.github.io/quickinvoice' . | xargs sed -i '' 's|ksugaan.github.io/quickinvoice|YOURNAME.github.io/quickinvoice|g'
+grep -rl 'sugaan.github.io/quickinvoice' . | xargs sed -i '' 's|sugaan.github.io/quickinvoice|YOURNAME.github.io/quickinvoice|g'
 ```
 
 After deploying: submit `sitemap.xml` in Google Search Console and Bing
